@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -23,7 +23,12 @@
     .title{font-weight:700;margin:12px 0 6px}
     .author{color:var(--muted);font-size:13px;margin-bottom:8px}
     .desc{color:var(--muted);font-size:14px;margin-bottom:12px;min-height:40px}
-    .btn-row{display:flex;gap:10px}
+    .catalog-cover{height:auto;max-width:200px;aspect-ratio:2/3;object-fit:contain}
+    .btn-row{display:flex;gap:10px;margin-top:auto}
+    .modal-backdrop{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:16px}
+    .modal{position:relative;width:min(100%,560px);max-height:90vh;overflow:auto;background:var(--card);border-radius:10px;padding:26px}
+    .close-btn{position:absolute;right:10px;top:8px;color:var(--text);background:transparent;border:0;font-size:24px;cursor:pointer}
+    .cover-lg{width:110px;height:165px;background-size:contain;background-position:center;background-repeat:no-repeat}
     .btn{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
     .primary{background:var(--accent);color:#071428}
     .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
@@ -37,21 +42,16 @@
   <p>Dark romance author</p>
 </header>
 
-<!-- rest of your page continues here -->
-
 <main class="container">
   <section class="intro">
     <div class="bio">
       <h2>About the Author</h2>
-      <p>I'm SaroDracon—author of dark romance. I explore intense adult stories and expansive worlds through my writing. Below are my published works and drafts.</p>
-    </div>
-    <div style="min-width:220px">
-      <h3>Stats</h3>
-      <p style="color:var(--muted)">More coming soon</p>
+      <p>I'm SaroDracon—author of dark romance. I explore intense adult stories and expansive worlds through my writing. Browse the Temptation series below.</p>
     </div>
   </section>
 
-  <section class="grid" id="booksGrid">
+  <h2 id="seriesHeading">Temptation Series</h2>
+  <section class="grid" id="booksGrid" aria-labelledby="seriesHeading">
     <article class="book"
     data-title="Office Temptation"
     data-author="SaroDracon"
@@ -85,25 +85,99 @@ A bold, emotional, and addictive romance that keeps readers turning pages until 
     
 
     <article class="book">
-      <div class="cover" style="background:#1b2430;display:flex:align-items:center;justify-content:center;font-size28px;font-weight:bold:'>Coming Soon</div>
-      <div class="title">Coming Soon</div>
-      <div class="author">by SaroDracon</div>
-      <div class="desc">New book arriving soon.</div>
+      <img class="cover catalog-cover" src="covers/school-reunion-temptation.webp" alt="School Reunion Temptation cover" loading="lazy" />
+      <h3 class="title">School Reunion Temptation</h3>
+      <div class="author">by Saro Dracon</div>
+      <p class="desc">At her twenty-year reunion, Clara comes face to face with people from her past and a choice that could change the course of the night.</p>
       <div class="btn-row">
+        <a class="btn primary" href="https://a.co/d/0eQ5fg6q" aria-label="View School Reunion Temptation on Amazon">View on Amazon</a>
+      </div>
     </article>
 
     <article class="book">
-      <div class="cover" style="background:#1b2430;display:flex:align-items:center;justify-content:center;font-size28px;font-weight:bold:'>Coming Soon</div>
-      <div class="title">Coming Soon</div>
-      <div class="author">by SaroDracon</div>
-      <div class="desc">New book arriving soon.</div>
+      <img class="cover catalog-cover" src="covers/beach-house-temptation.webp" alt="Beach House Temptation cover" loading="lazy" />
+      <h3 class="title">Beach House Temptation</h3>
+      <div class="author">by Saro Dracon</div>
+      <p class="desc">A beach house at sunset sets the scene for a romance about attraction and the risks that come with giving in to it.</p>
       <div class="btn-row">
+        <a class="btn primary" href="https://a.co/d/0iGzOiZq" aria-label="View Beach House Temptation on Amazon">View on Amazon</a>
+      </div>
+    </article>
+
+    <article class="book">
+      <img class="cover catalog-cover" src="covers/hot-springs-temptation.webp" alt="Hot Springs Temptation cover" loading="lazy" />
+      <h3 class="title">Hot Springs Temptation</h3>
+      <div class="author">by Saro Dracon</div>
+      <p class="desc">Three months after separating, Alicia heads to Desert Hot Springs, where meeting Jordan and Kendra changes the shape of her getaway.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://a.co/d/07PhK7po" aria-label="View Hot Springs Temptation on Amazon">View on Amazon</a>
+      </div>
+    </article>
+
+    <article class="book">
+      <img class="cover catalog-cover" src="covers/edc-temptation.webp" alt="EDC Temptation cover" loading="lazy" />
+      <h3 class="title">EDC Temptation</h3>
+      <div class="author">by Saro Dracon</div>
+      <p class="desc">Under festival lights, music and attraction set the pace for a night of temptation.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://a.co/d/01qTUVoo" aria-label="View EDC Temptation on Amazon">View on Amazon</a>
+      </div>
+    </article>
+
+    <article class="book">
+      <img class="cover catalog-cover" src="covers/cruise-ship-temptation.webp" alt="Cruise Ship Temptation cover" loading="lazy" />
+      <h3 class="title">Cruise Ship Temptation</h3>
+      <div class="author">by Saro Dracon</div>
+      <p class="desc">On a four-day cruise through the Florida Keys, a couples workshop invites two spouses to explore how far they’re willing to go together.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://a.co/d/0eKcoHlW" aria-label="View Cruise Ship Temptation on Amazon">View on Amazon</a>
+      </div>
+    </article>
+
+    <article class="book">
+      <img class="cover catalog-cover" src="covers/niagara-falls-temptation.webp" alt="Niagara Falls Temptation cover" loading="lazy" />
+      <h3 class="title">Niagara Falls Temptation</h3>
+      <div class="author">by Saro Dracon</div>
+      <p class="desc">With Niagara Falls as the backdrop, desire takes center stage in this installment of the Temptation series.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://a.co/d/08hPfD4P" aria-label="View Niagara Falls Temptation on Amazon">View on Amazon</a>
+      </div>
+    </article>
+
+    <article class="book">
+      <img class="cover catalog-cover" src="covers/gym-temptation.webp" alt="Gym Temptation cover" loading="lazy" />
+      <h3 class="title">Gym Temptation</h3>
+      <div class="author">by Saro Dracon</div>
+      <p class="desc">A chance encounter at the gym leaves two strangers with a connection neither can forget.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://a.co/d/0cPFCvDI" aria-label="View Gym Temptation on Amazon">View on Amazon</a>
+      </div>
+    </article>
+
+    <article class="book">
+      <img class="cover catalog-cover" src="covers/cabin-temptation.webp" alt="Cabin Temptation cover" loading="lazy" />
+      <h3 class="title">Cabin Temptation</h3>
+      <div class="author">by Saro Dracon</div>
+      <p class="desc">A married couple’s mountain getaway takes an unexpected turn when they run short on firewood and meet Jasmin.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://a.co/d/01cIHLHd" aria-label="View Cabin Temptation on Amazon">View on Amazon</a>
+      </div>
+    </article>
+
+    <article class="book">
+      <img class="cover catalog-cover" src="covers/garage-party-temptation.webp" alt="Garage Party Temptation cover" loading="lazy" />
+      <h3 class="title">Garage Party Temptation</h3>
+      <div class="author">by Saro Dracon</div>
+      <p class="desc">A garage party makes for an unexpected setting for attraction in this Temptation novella.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://a.co/d/01wlLzzn" aria-label="View Garage Party Temptation on Amazon">View on Amazon</a>
+      </div>
     </article>
 
   </section>
 </main>
 
-<footer>© 2026 SaroDracon — Replace links and covers in the HTML to match your books.</footer>
+<footer>© 2026 Saro Dracon</footer>
 
 <!-- Modal -->
 <div id="modalBackdrop" class="modal-backdrop" onclick="closeModal(event)">
